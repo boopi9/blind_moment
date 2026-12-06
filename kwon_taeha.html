@@ -710,28 +710,24 @@
       document.body.style.overflow = '';
     }
 
-// 스토리 모달 열기
+    // 스토리 모달 열기
     function openStory(id) {
       const item = HIGHLIGHTS.find(h => h.id === id);
       if (!item) return;
       document.getElementById('story-emoji').textContent = item.emoji;
       document.getElementById('story-title').textContent = item.title;
       document.getElementById('story-subtitle').textContent = item.subtitle;
-
-      const imgSrc = `${item.id.toUpperCase()}.png`;
-      document.getElementById('story-visual').innerHTML = `
-        <img
-          src="${imgSrc}"
-          alt="${item.title}"
-          class="w-full h-56 object-cover block"
-        />
-      `;
-
+      document.getElementById('story-visual').innerHTML = item.svg;
       document.getElementById('story-note').textContent = item.note;
       document.getElementById('story-meta').textContent = item.meta;
 
       document.getElementById('story-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+    }
+
+    function closeStoryModal() {
+      document.getElementById('story-modal').classList.add('hidden');
+      document.body.style.overflow = '';
     }
 
     // 버튼 이벤트 바인딩
@@ -808,3 +804,9 @@
         }
       });
     });
+
+    renderHighlights();
+    renderGrid();
+  </script>
+</body>
+</html>

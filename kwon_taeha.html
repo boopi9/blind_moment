@@ -713,26 +713,31 @@
       document.body.style.overflow = '';
     }
 
-    // 스토리 모달 열기
+// 스토리 모달 열기
     function openStory(id) {
       const item = HIGHLIGHTS.find(h => h.id === id);
       if (!item) return;
       document.getElementById('story-emoji').textContent = item.emoji;
       document.getElementById('story-title').textContent = item.title;
       document.getElementById('story-subtitle').textContent = item.subtitle;
-      document.getElementById('story-visual').innerHTML = item.svg;
+
+      const imgSrc = `${item.id.toUpperCase()}.png`;
+      document.getElementById('story-visual').innerHTML = `
+        <img
+          src="${imgSrc}"
+          alt="${item.title}"
+          class="w-full h-56 object-cover block"
+          onerror="this.outerHTML = &quot;<div class='p-6 text-center text-xs text-zinc-400'>${imgSrc} 이미지를 불러올 수 없어요.</div>&quot;;"
+        />
+      `;
+
       document.getElementById('story-note').textContent = item.note;
       document.getElementById('story-meta').textContent = item.meta;
 
       document.getElementById('story-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
-
-    function closeStoryModal() {
-      document.getElementById('story-modal').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
+    
     // 버튼 이벤트 바인딩
     document.getElementById('follow-btn').addEventListener('click', () => {
       isFollowed = !isFollowed;

@@ -391,7 +391,7 @@
         location: '파주 야간 촬영 세트장',
         date: '2일 전',
         likes: 284920,
-        caption: `새벽 두 시 반, 마지막 야외 테이크 종료.\n오늘도 고생 많으셨습니다.내일 뵙겠습니다.`,
+        caption: `새벽 두 시 반, 마지막 야외 테이크 종료.\n현장에선 말이 많지 않은 편이다. 해야 할 장면만 남기고 조용히 접는다.`,
         comments: [
           { author: 'manager_park', text: '선배님 오늘도 고생 많으셨습니다. 차량 대기 완료했습니다.', time: '2일 전' },
           { author: 'director_han', text: '마지막 컷 눈빛 하나로 신 전체가 살았어. 푹 쉬어라.', time: '2일 전' },
@@ -402,7 +402,6 @@
       {
         id: 2,
         image: 'post5.png',
-        images: ['post5.png', 'post5_2.png'],
         tag: 'NIGHT DRIVE',
         location: '강변북로 · 심야',
         date: '4일 전',
@@ -418,12 +417,11 @@
       {
         id: 3,
         image: 'post6.png',
-        images: ['post6.png', 'post6_2.png'],
         tag: 'IAN · 5Y',
         location: '한남동 자택',
         date: '1주 전',
         likes: 429180,
-        caption: `아빠 촬영 끝나면 주려고 식탁 위에 올려둔 그림과 작은 공룡.\n다섯 살 손으로 꾹꾹 눌러 그린 선이 어떤 대본보다 무겁게 와닿는다.`,
+        caption: `아빠 촬영 늦게 끝나면 주려고 식탁 위에 올려둔 그림과 작은 공룡.\n다섯 살 손으로 꾹꾹 눌러 그린 선이 어떤 대본보다 무겁게 와닿는다.`,
         comments: [
           { author: 'yian_auntie', text: '세상에 이안이 5살인데 그림 실력도 야무지고 마음씨가 너무 예뻐요 🧸😭', time: '1주 전' },
           { author: 'luv_kwonactor', text: '현장에선 세상 서늘한 톱배우인데 이안이 앞에선 무장해제되는 거 너무 뭉클함...', time: '1주 전' },
@@ -435,7 +433,6 @@
       {
         id: 4,
         image: 'post7.png',
-        images: ['post7.png', 'post7_2.png'],
         tag: 'SCRIPT',
         location: '여의도 · 리딩실',
         date: '2주 전',
@@ -727,7 +724,6 @@
           src="${imgSrc}"
           alt="${item.title}"
           class="w-full h-56 object-cover block"
-          onerror="this.outerHTML = &quot;<div class='p-6 text-center text-xs text-zinc-400'>${imgSrc} 이미지를 불러올 수 없어요.</div>&quot;;"
         />
       `;
 
@@ -737,7 +733,7 @@
       document.getElementById('story-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
-    
+
     // 버튼 이벤트 바인딩
     document.getElementById('follow-btn').addEventListener('click', () => {
       isFollowed = !isFollowed;
@@ -812,9 +808,3 @@
         }
       });
     });
-
-    renderHighlights();
-    renderGrid();
-  </script>
-</body>
-</html>

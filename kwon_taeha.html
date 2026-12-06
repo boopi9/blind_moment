@@ -717,7 +717,10 @@
       document.getElementById('story-emoji').textContent = item.emoji;
       document.getElementById('story-title').textContent = item.title;
       document.getElementById('story-subtitle').textContent = item.subtitle;
-      document.getElementById('story-visual').innerHTML = item.svg;
+
+      const imgSrc = `${item.id.toUpperCase()}.png`;
+      document.getElementById('story-visual').innerHTML = `<img src="${imgSrc}" alt="${item.title}" class="w-full h-56 object-cover block">`;
+
       document.getElementById('story-note').textContent = item.note;
       document.getElementById('story-meta').textContent = item.meta;
 

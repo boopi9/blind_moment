@@ -68,6 +68,13 @@
       animation: modalFadeIn 0.18s ease-out forwards;
     }
   </style>
+  /* 이미지 길게 누르기 메뉴 & 드래그 방지 */
+img {
+  -webkit-touch-callout: none; /* iOS Safari 길게 누르기 메뉴 차단 */
+  -webkit-user-select: none;
+  user-select: none;
+  pointer-events: auto;
+}
 </head>
 <body class="min-h-screen flex flex-col bg-[#0b0b0d] text-[#f4f4f6]">
 
@@ -813,5 +820,29 @@
     renderHighlights();
     renderGrid();
   </script>
+  <script>
+  // 1. 마우스 오른쪽 버튼(컨텍스트 메뉴) 차단
+  document.addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+  });
+
+  // 2. (선택) 이미지 드래그 저장 및 개발자 도구 단축키 차단
+  document.addEventListener('dragstart', function (e) {
+    if (e.target.tagName === 'IMG') {
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    // F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U(소스보기), Ctrl+S(저장) 차단
+    if (
+      e.key === 'F12' ||
+      (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+      (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S'))
+    ) {
+      e.preventDefault();
+    }
+  });
+</script>
 </body>
 </html>
